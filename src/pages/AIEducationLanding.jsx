@@ -19,7 +19,7 @@ const landingBase = (import.meta.env.VITE_BASENAME || '/EAE/app').replace(/\/app
 export function AIEducationLanding() {
   useEffect(() => {
     const previous = document.title;
-    document.title = 'AI Advantage Academy — Energise AI';
+    document.title = 'The Complete AI Course — Energise AI School';
     return () => { document.title = previous; };
   }, []);
 
@@ -40,18 +40,18 @@ export function AIEducationLanding() {
   ];
 
   const quickFacts = [
-    { value: '10', label: 'live lessons' },
-    { value: '2', label: 'a week, 1 hour each' },
-    { value: '10', label: 'places only' },
+    { value: '8', label: 'live lessons over 1 month' },
+    { value: '2', label: 'one-hour sessions a week' },
+    { value: '15', label: 'places only' },
     { value: '14–16', label: 'year olds' },
   ];
 
-  const curriculumWeeks = [
-    { week: 1, title: 'What AI Is', description: 'Foundations of artificial intelligence' },
-    { week: 2, title: 'AI Tools', description: 'Practical AI tools and how to use them' },
-    { week: 3, title: 'Using AI Safely', description: 'Responsible and safe AI use' },
-    { week: 4, title: 'Prompt Engineering', description: 'Getting great results from AI' },
-    { week: 5, title: 'Building a Website with AI', description: 'Putting it all into practice' },
+  // The four angles, word for word from the course poster
+  const angles = [
+    { n: 1, title: 'Technical', description: 'How AI is made and developed' },
+    { n: 2, title: 'Business', description: 'How AI products are developed, used and distributed' },
+    { n: 3, title: 'Personal', description: 'How to use AI to your advantage in your own life without relying on it' },
+    { n: 4, title: 'Result', description: 'A certificate and the tool of AI in your hands ready for the future' },
   ];
 
   const stats = [
@@ -91,8 +91,8 @@ export function AIEducationLanding() {
   const faqs = [
     { q: 'Who is this for?', a: "Young people aged 14 to 16. You know your child best, so it's up to you to decide if it's the right fit. If you're unsure, message us and we'll talk it through." },
     { q: 'Does my child need any experience with AI?', a: 'No. We start from the basics of what AI is and build up step by step.' },
-    { q: 'When does it start?', a: "As soon as all 10 places are filled, and by 1st December at the latest. We'll tell you the exact start date as soon as the last place fills." },
-    { q: 'How long is the course?', a: 'Ten live lessons, two a week for five weeks. Each lesson lasts one hour.' },
+    { q: 'When does it start?', a: 'Monday 18 January. Applications are open until the start date.' },
+    { q: 'How long is the course?', a: 'Eight live online lessons over one month: two one-hour sessions a week.' },
     { q: 'Do they get a certificate?', a: 'Yes. Students receive a certificate when they complete the course.' },
     { q: 'What if it turns out not to be for them?', a: "After the first lesson, if it's not for your child, just let us know and you'll get a full refund." },
     { q: 'What if they miss a lesson?', a: 'Lessons are recorded and shared privately with students on the course, so they can catch up. All the course material is also on the Energise AI learning platform.' },
@@ -119,20 +119,20 @@ export function AIEducationLanding() {
       <section className="min-h-[calc(100svh-4rem)] flex items-center justify-center py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
         <div className="w-full max-w-6xl mx-auto text-center">
           <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] mb-3" style={{ color: theme.colors.accent.cyan }}>
-            Energise AI presents · Live online course · Ages 14 to 16
+            Energise AI School · Live online course · Ages 14 to 16
           </p>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-3" style={{ color: theme.colors.text.primary }}>
-            AI Advantage Academy
+            The Complete AI Course
           </h1>
           <p className="text-lg sm:text-2xl font-semibold mb-8" style={{ color: theme.colors.text.secondary }}>
-            Your teen using <span style={{ color: theme.colors.accent.cyan }}>AI like a pro</span>, and still thinking for themselves
+            The only AI course that covers AI <span style={{ color: theme.colors.accent.cyan }}>from all angles</span>
           </p>
           {/* Full-width landscape advert */}
           <div className="mx-auto w-full max-w-6xl">
             <HeroVideo
               landscape={{ src: adVideo, poster: adPoster }}
               portrait={{ src: adVideoPortrait, poster: adPosterPortrait }}
-              title="AI Advantage Academy advert"
+              title="The Complete AI Course advert"
             />
           </div>
           <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row justify-center gap-3">
@@ -166,7 +166,7 @@ export function AIEducationLanding() {
             ))}
           </dl>
           <p className="mt-6 pt-6 border-t border-white/15 text-sm sm:text-base text-white/80 text-center sm:text-left">
-            Starts when all 10 places fill, or by 1st December · Taught live by Shawaiz Naeem
+            Starts Monday 18 January · Online · No prior experience needed · Taught live by Shawaiz Naeem
           </p>
         </div>
       </section>
@@ -265,28 +265,29 @@ export function AIEducationLanding() {
       {/* Curriculum Section */}
       <section id="curriculum" className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8" style={{ backgroundColor: theme.colors.background.subtle }}>
         <div className="max-w-4xl mx-auto">
-          <h2 className="text-3xl sm:text-4xl font-bold mb-8 text-center" style={{ color: theme.colors.text.primary }}>
+          <h2 className="text-3xl sm:text-4xl font-bold mb-3 text-center" style={{ color: theme.colors.text.primary }}>
             Our Curriculum
           </h2>
+          <p className="text-center mb-8" style={{ color: theme.colors.text.secondary }}>
+            The only AI course that covers AI from all angles
+          </p>
 
-          {/* Week by Week */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 mb-12">
-            {curriculumWeeks.map((item) => (
+          {/* The four angles */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-12">
+            {angles.map((item) => (
               <div
-                key={item.week}
-                className="p-4 rounded-lg border text-center hover:shadow-md transition-all"
+                key={item.n}
+                className="p-5 rounded-lg border text-left hover:shadow-md transition-all"
                 style={{
                   borderColor: theme.colors.accent.cyan,
                   backgroundColor: `${theme.colors.accent.cyan}08`,
                 }}
               >
-                <div className="text-2xl font-bold mb-2" style={{ color: theme.colors.accent.cyan }}>
-                  Week {item.week}
-                </div>
-                <h3 className="font-semibold mb-1" style={{ color: theme.colors.text.primary }}>
-                  {item.title}
+                <h3 className="flex items-baseline gap-3 mb-2">
+                  <span className="text-2xl font-bold" style={{ color: theme.colors.accent.cyan }}>{item.n}</span>
+                  <span className="text-lg font-bold" style={{ color: theme.colors.text.primary }}>{item.title}</span>
                 </h3>
-                <p className="text-sm" style={{ color: theme.colors.text.secondary }}>
+                <p className="leading-relaxed" style={{ color: theme.colors.text.secondary }}>
                   {item.description}
                 </p>
               </div>
@@ -300,11 +301,11 @@ export function AIEducationLanding() {
               backgroundColor: theme.colors.background.card,
             }}>
               <h3 className="font-semibold mb-2" style={{ color: theme.colors.text.primary }}>Start Date</h3>
-              <p className="text-xl font-bold whitespace-nowrap" style={{ color: theme.colors.accent.cyan }}>
-                By 1<sup>st</sup> December
+              <p className="text-xl font-bold" style={{ color: theme.colors.accent.cyan }}>
+                Monday 18 January
               </p>
               <p className="text-sm" style={{ color: theme.colors.text.secondary }}>
-                or sooner, once all 10 places fill
+                Applications open until the start date
               </p>
             </div>
 
@@ -314,10 +315,10 @@ export function AIEducationLanding() {
             }}>
               <h3 className="font-semibold mb-2" style={{ color: theme.colors.text.primary }}>Format</h3>
               <p className="text-lg" style={{ color: theme.colors.text.secondary }}>
-                10 live online lessons
+                8 live online lessons
               </p>
               <p className="text-sm" style={{ color: theme.colors.text.secondary }}>
-                2 a week for 5 weeks, 1 hour each
+                2 one-hour sessions a week, over 1 month
               </p>
             </div>
 
@@ -495,7 +496,7 @@ export function AIEducationLanding() {
             backgroundColor: `${theme.colors.accent.cyan}08`,
             color: theme.colors.accent.cyan,
           }}>
-            Only 10 places available
+            Only 15 places available
           </p>
 
           <div className="flex items-start sm:items-center justify-center gap-3 mb-6 p-4 rounded-lg text-left sm:text-center" style={{
@@ -528,7 +529,7 @@ export function AIEducationLanding() {
             <ol className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {[
                 'Book securely through Stripe, adding your phone number at checkout.',
-                'Shawaiz texts you personally as soon as all 10 places fill, with your start date, joining details and platform login.',
+                'Shawaiz texts you personally before the course starts on Monday 18 January, with joining details and your platform login.',
                 "Your child joins the first lesson. If it's not for them, you get a full refund.",
               ].map((step, i) => (
                 <li key={i} className="flex gap-3 p-5 rounded-lg border bg-white" style={{ borderColor: theme.colors.border.subtle }}>
@@ -588,7 +589,7 @@ export function AIEducationLanding() {
       <footer className="border-t py-8 px-4 sm:px-6 lg:px-8" style={{ borderColor: theme.colors.border.subtle }}>
         <div className="max-w-6xl mx-auto text-center">
           <p style={{ color: theme.colors.text.secondary }}>
-            © 2026 Energise AI Education · AI Advantage Academy · <a href={landingBase} className="underline">energiseai.co.uk</a>
+            © 2026 Energise AI School · The Complete AI Course · <a href={landingBase} className="underline">energiseai.co.uk</a>
           </p>
         </div>
       </footer>

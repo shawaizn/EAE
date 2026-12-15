@@ -3,7 +3,7 @@ import { getLessonNumber } from './utils';
 import { isModuleLocked } from '../config/access';
 
 // The course as students see it: sections → modules → lessons.
-export const COURSE_TITLE = 'AI Advantage Academy';
+export const COURSE_TITLE = 'The Complete AI Course';
 
 export const SECTIONS = [
   { id: 'foundation', title: 'Foundation', modules: [1, 2] },
