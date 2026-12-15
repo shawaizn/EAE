@@ -32,7 +32,7 @@ export function ProgramCurriculum() {
 
   return (
     <div className="w-full min-h-screen bg-white">
-      <EduHeader />
+      <EduHeader applyTo="/ai-education-landing#book" />
 
       {/* Hero Section */}
       <section className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8">

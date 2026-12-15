@@ -20,8 +20,9 @@ function SiteSwitch({ className }) {
 }
 
 // Header for the Energise AI Education pages: orange logo, optional section
-// links, the Business | Education switch and Student login.
-export function EduHeader({ links = [] }) {
+// links, the Business | Education switch, an Apply Now button and Student login.
+// applyTo: '#book' on the course page, or a route such as '/ai-education-landing#book'.
+export function EduHeader({ links = [], applyTo }) {
   const c = theme.colors;
   return (
     <header className="sticky top-0 z-20 bg-white border-b" style={{ borderColor: c.border.subtle }}>
@@ -37,12 +38,19 @@ export function EduHeader({ links = [] }) {
               </a>
             ))}
             <SiteSwitch className="hidden sm:inline-flex" />
+            {applyTo && (() => {
+              const cls = 'px-3.5 py-2 rounded-lg text-sm font-bold whitespace-nowrap transition-transform hover:scale-105 shadow-sm';
+              const style = { backgroundColor: c.brand.fill, color: c.brand.onFill };
+              return applyTo.startsWith('#')
+                ? <a href={applyTo} className={cls} style={style}>Apply Now</a>
+                : <Link to={applyTo} className={cls} style={style}>Apply Now</Link>;
+            })()}
             <Link
               to="/hub"
               className="px-3.5 py-2 rounded-lg text-sm font-semibold whitespace-nowrap transition-colors"
               style={{ backgroundColor: c.text.primary, color: '#fff' }}
             >
-              Student login
+              {applyTo ? <><span className="sm:hidden">Login</span><span className="hidden sm:inline">Student login</span></> : 'Student login'}
             </Link>
           </nav>
         </div>

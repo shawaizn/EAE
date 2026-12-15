@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Award, ArrowRight, Target, ShieldCheck, Lock, MessageCircle, Mail, Instagram, Linkedin, Video, Monitor, RotateCcw } from 'lucide-react';
+import { Award, ArrowRight, ArrowDown, Target, ShieldCheck, Lock, MessageCircle, Mail, Instagram, Linkedin, Video, Monitor, RotateCcw } from 'lucide-react';
 import { eduTheme as theme, behavior } from '../styles/theme';
 import { EduHeader } from '../components/layout/EduHeader';
 import founderPhoto from '../assets/shawaiz-teacher.jpg';
@@ -22,6 +22,18 @@ export function AIEducationLanding() {
     const previous = document.title;
     document.title = 'The Complete AI Course — Energise AI School';
     return () => { document.title = previous; };
+  }, []);
+
+  // Phones: show the pinned Apply Now bar once past the top, but not over the booking section
+  const [showApplyBar, setShowApplyBar] = useState(false);
+  useEffect(() => {
+    const book = document.getElementById('book');
+    let bookVisible = false;
+    const update = () => setShowApplyBar(window.scrollY > 600 && !bookVisible);
+    const io = book && new IntersectionObserver(([e]) => { bookVisible = e.isIntersecting; update(); });
+    if (io) io.observe(book);
+    window.addEventListener('scroll', update, { passive: true });
+    return () => { window.removeEventListener('scroll', update); if (io) io.disconnect(); };
   }, []);
 
   // Arriving from another page with a #section (e.g. Apply Now → #book): scroll to it
@@ -114,7 +126,7 @@ export function AIEducationLanding() {
         { href: '#curriculum', label: 'Curriculum' },
         { href: '#founder', label: 'Founder' },
         { href: '#parents', label: 'Parents' },
-      ]} />
+      ]} applyTo="#book" />
 
       {/* Hero Section */}
       <section className="min-h-[calc(100svh-4rem)] flex items-center justify-center py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
@@ -487,12 +499,18 @@ export function AIEducationLanding() {
             <p className="font-semibold">Full refund available after lesson 1. If it&apos;s not for your child, just let us know.</p>
           </div>
 
-          <div className="p-8 rounded-lg border" style={{
-            borderColor: theme.colors.border.subtle,
+          <div className="p-6 sm:p-8 rounded-xl border-[3px] shadow-lg" style={{
+            borderColor: theme.colors.brand.fill,
             backgroundColor: 'white',
           }}>
-            <p className="text-lg font-semibold mb-4" style={{ color: theme.colors.text.primary }}>
-              Apply now · <span style={{ color: theme.colors.accent.cyan }}>{COURSE_PRICE}</span> for the full course
+            <h3 className="text-3xl sm:text-4xl font-extrabold" style={{ color: theme.colors.text.primary }}>
+              Apply Now
+            </h3>
+            <p className="mt-2 text-lg sm:text-xl font-semibold" style={{ color: theme.colors.text.secondary }}>
+              <span className="text-2xl sm:text-3xl font-bold" style={{ color: theme.colors.accent.cyan }}>{COURSE_PRICE}</span> for the full course
+            </p>
+            <p className="mt-3 mb-5 flex items-center justify-center gap-1.5 text-sm font-semibold" style={{ color: theme.colors.text.primary }}>
+              Pay securely below <ArrowDown size={16} style={{ color: theme.colors.accent.cyan }} />
             </p>
             <div className="flex justify-center min-h-[64px]">
               <StripeBuyButton
@@ -564,6 +582,17 @@ export function AIEducationLanding() {
         </div>
       </section>
 
+      {/* Phones: Apply Now bar pinned to the bottom, hidden at the top and in the booking section */}
+      <a
+        href="#book"
+        className={`sm:hidden fixed bottom-0 inset-x-0 z-30 flex items-center justify-center gap-2 py-4 text-base font-bold shadow-[0_-4px_16px_rgba(0,0,0,0.15)] transition-transform duration-300 ${showApplyBar ? 'translate-y-0' : 'translate-y-full'}`}
+        style={{ backgroundColor: theme.colors.brand.fill, color: theme.colors.brand.onFill }}
+        aria-hidden={!showApplyBar}
+        tabIndex={showApplyBar ? 0 : -1}
+      >
+        Apply Now · {COURSE_PRICE} <ArrowRight size={18} />
+      </a>
+
       <CertificateDialog
         certificates={certificates}
         view={certView}
@@ -573,7 +602,7 @@ export function AIEducationLanding() {
       />
 
       {/* Footer */}
-      <footer className="border-t py-8 px-4 sm:px-6 lg:px-8" style={{ borderColor: theme.colors.border.subtle }}>
+      <footer className="border-t pt-8 pb-24 sm:pb-8 px-4 sm:px-6 lg:px-8" style={{ borderColor: theme.colors.border.subtle }}>
         <div className="max-w-6xl mx-auto text-center">
           <p style={{ color: theme.colors.text.secondary }}>
             © 2026 Energise AI School · The Complete AI Course · <a href={landingBase} className="underline">energiseai.co.uk</a>
