@@ -1,4 +1,8 @@
-// AI Advantage Academy: details shared by the course pages.
-// To change the price or payment link, update them here (and in Stripe).
+// The Complete AI Course: details shared by the course pages.
+// To change the price, update it here AND on the buy button in Stripe.
 export const COURSE_PRICE = '£104';
-export const STRIPE_PAYMENT_LINK = 'https://buy.stripe.com/28E6oIaNp9u07aqdXa8IU08';
+
+// Stripe Buy Button (Stripe Dashboard → Payment Links → Buy button).
+// The publishable key is public by design; it is safe to keep in the site code.
+export const STRIPE_BUY_BUTTON_ID = 'buy_btn_1UmvoeJaju4Y4wsrqCN3agyO';
+export const STRIPE_PUBLISHABLE_KEY = 'pk_live_51RkVzzJaju4Y4wsrQsnGXWnUAr9vwAYU7OFPGgLtIcGxfNaW9AsBejXDTFtrCMGikdLzIL3pqvt6ryM0vKwltScV00KH4zcc30';
