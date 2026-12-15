@@ -87,7 +87,7 @@ export function AIEducationLanding() {
     { q: 'When does it start?', a: 'Monday 18 January. Applications are open until the start date.' },
     { q: 'How long is the course?', a: 'Eight live online lessons over one month: two one-hour sessions a week.' },
     { q: 'Do they get a certificate?', a: 'Yes. Students receive a certificate when they complete the course.' },
-    { q: 'What if it turns out not to be for them?', a: "After the first lesson, if it's not for your child, just let us know and you'll get a full refund." },
+    { q: 'Can I get a refund?', a: "Yes. After the first lesson, if it's not for your child, just let us know and you'll get a full refund." },
     { q: 'What if they miss a lesson?', a: 'Lessons are recorded and shared privately with students on the course, so they can catch up. All the course material is also on the Energise AI learning platform.' },
     { q: 'Is the payment secure?', a: 'Yes. Payments are handled by Stripe, one of the world’s largest payment providers. We never see or store your card details.' },
   ];
@@ -144,6 +144,10 @@ export function AIEducationLanding() {
               Meet the Founder
             </a>
           </div>
+          <p className="mt-5 inline-flex items-center gap-2 text-sm sm:text-base font-semibold" style={{ color: theme.colors.text.primary }}>
+            <ShieldCheck size={20} className="flex-shrink-0" style={{ color: theme.colors.accent.cyan }} />
+            Full refund after lesson 1 if it&apos;s not for your child
+          </p>
         </div>
       </section>
 
@@ -159,7 +163,7 @@ export function AIEducationLanding() {
             ))}
           </dl>
           <p className="mt-6 pt-6 border-t border-white/15 text-sm sm:text-base text-white/80 text-center sm:text-left">
-            Starts Monday 18 January · Online · No prior experience needed
+            Starts Monday 18 January · Online · No prior experience needed · Full refund after lesson 1
           </p>
         </div>
       </section>
@@ -326,6 +330,9 @@ export function AIEducationLanding() {
               <p className="text-sm" style={{ color: theme.colors.text.secondary }}>
                 for the full course
               </p>
+              <p className="text-sm font-semibold mt-1" style={{ color: theme.colors.text.primary }}>
+                Full refund after lesson 1
+              </p>
             </div>
 
             <div className="p-6 rounded-lg border text-center" style={{
@@ -469,7 +476,7 @@ export function AIEducationLanding() {
             color: theme.colors.text.primary,
           }}>
             <ShieldCheck size={22} className="flex-shrink-0" style={{ color: theme.colors.accent.cyan }} />
-            <p className="font-semibold">Not for your child after the first lesson? You get a full refund.</p>
+            <p className="font-semibold">Full refund after lesson 1. If it&apos;s not for your child, just let us know.</p>
           </div>
 
           <div className="p-8 rounded-lg border" style={{
