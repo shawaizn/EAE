@@ -5,7 +5,8 @@ import { eduTheme as theme, behavior } from '../styles/theme';
 import { EduHeader } from '../components/layout/EduHeader';
 import founderPhoto from '../assets/shawaiz-teacher.jpg';
 import { certificates } from '../data/certificates';
-import { COURSE_PRICE, STRIPE_PAYMENT_LINK } from '../config/course';
+import { COURSE_PRICE } from '../config/course';
+import { StripeBuyButton } from '../components/features/StripeBuyButton';
 import { CertificateDialog, CertificateThumb } from '../components/features/CertificateDialog';
 import { HeroVideo } from '../components/features/HeroVideo';
 import adVideo from '../assets/ai-advantage-academy-ad.mp4';
@@ -21,6 +22,13 @@ export function AIEducationLanding() {
     const previous = document.title;
     document.title = 'The Complete AI Course — Energise AI School';
     return () => { document.title = previous; };
+  }, []);
+
+  // Arriving from another page with a #section (e.g. Apply Now → #book): scroll to it
+  useEffect(() => {
+    if (!window.location.hash) return;
+    const el = document.getElementById(window.location.hash.slice(1));
+    if (el) el.scrollIntoView();
   }, []);
 
   // Certificate pop-up: null = closed, 'all' = every certificate, number = one certificate
@@ -483,13 +491,20 @@ export function AIEducationLanding() {
             borderColor: theme.colors.border.subtle,
             backgroundColor: 'white',
           }}>
-            <a
-              href={STRIPE_PAYMENT_LINK}
-              className="inline-flex w-full sm:w-auto items-center justify-center gap-2 px-10 py-4 rounded-lg text-lg font-semibold transition-all hover:scale-105"
-              style={{ backgroundColor: theme.colors.brand.fill, color: theme.colors.brand.onFill }}
-            >
-              Apply Now · {COURSE_PRICE} <ArrowRight size={20} />
-            </a>
+            <p className="text-lg font-semibold mb-4" style={{ color: theme.colors.text.primary }}>
+              Apply now · <span style={{ color: theme.colors.accent.cyan }}>{COURSE_PRICE}</span> for the full course
+            </p>
+            <div className="flex justify-center min-h-[64px]">
+              <StripeBuyButton
+                fallback={(
+                  <p className="text-sm" style={{ color: theme.colors.text.secondary }}>
+                    The payment button didn&apos;t load. Please refresh the page, or{' '}
+                    <a href="https://wa.me/447368979016" className="underline font-semibold" style={{ color: theme.colors.accent.cyan }}>message us on WhatsApp</a>{' '}
+                    and we&apos;ll send you a payment link.
+                  </p>
+                )}
+              />
+            </div>
             <p className="mt-4 flex items-center justify-center gap-2 text-sm" style={{ color: theme.colors.text.secondary }}>
               <Lock size={14} />
               Secure payment by Stripe. We never see your card details.

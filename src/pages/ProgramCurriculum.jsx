@@ -1,11 +1,12 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { ArrowRight, ChevronDown } from 'lucide-react';
 import { eduTheme as theme, behavior } from '../styles/theme';
 import { EduHeader } from '../components/layout/EduHeader';
 import { FeaturesTable } from '../components/features/FeaturesTable';
 import { modulesData } from '../data/modulesData';
 import { activityData } from '../data/activityData';
-import { COURSE_PRICE, STRIPE_PAYMENT_LINK } from '../config/course';
+import { COURSE_PRICE } from '../config/course';
 
 const moduleNarratives = [
   "Accelerated foundations -- what AI is, how it fits in technology history, and the evolution to machine learning. Understanding is a necessity, not a destination.",
@@ -190,13 +191,13 @@ export function ProgramCurriculum() {
             backgroundColor: 'white',
           }}>
             <div className="text-center">
-              <a
-                href={STRIPE_PAYMENT_LINK}
+              <Link
+                to="/ai-education-landing#book"
                 className="inline-flex w-full sm:w-auto items-center justify-center gap-2 px-10 py-4 rounded-lg text-lg font-semibold transition-all hover:scale-105"
                 style={{ backgroundColor: theme.colors.brand.fill, color: theme.colors.brand.onFill }}
               >
                 Apply Now · {COURSE_PRICE} <ArrowRight size={20} />
-              </a>
+              </Link>
             </div>
           </div>
         </div>
