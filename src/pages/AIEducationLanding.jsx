@@ -78,7 +78,7 @@ export function AIEducationLanding() {
   const reassurances = [
     { icon: Video, title: 'Live online lessons', text: 'Interactive lessons your child joins from home. Lessons can be recorded so nothing is missed.' },
     { icon: Monitor, title: 'Energise AI learning platform', text: 'Your child also gets access to our platform with video lessons, notes, quizzes and progress tracking.' },
-    { icon: RotateCcw, title: 'Full refund after lesson one', text: "If it's not for your child after the first lesson, you get a full refund." },
+    { icon: RotateCcw, title: 'Full refund available after lesson 1', text: "If it's not for your child after the first lesson, you get a full refund." },
   ];
 
   const faqs = [
@@ -146,7 +146,7 @@ export function AIEducationLanding() {
           </div>
           <p className="mt-5 inline-flex items-center gap-2 text-sm sm:text-base font-semibold" style={{ color: theme.colors.text.primary }}>
             <ShieldCheck size={20} className="flex-shrink-0" style={{ color: theme.colors.accent.cyan }} />
-            Full refund after lesson 1 if it&apos;s not for your child
+            Full refund available after lesson 1 if it&apos;s not for your child
           </p>
         </div>
       </section>
@@ -163,7 +163,7 @@ export function AIEducationLanding() {
             ))}
           </dl>
           <p className="mt-6 pt-6 border-t border-white/15 text-sm sm:text-base text-white/80 text-center sm:text-left">
-            Starts Monday 18 January · Online · No prior experience needed · Full refund after lesson 1
+            Starts Monday 18 January · Online · No prior experience needed · Full refund available after lesson 1
           </p>
         </div>
       </section>
@@ -331,7 +331,7 @@ export function AIEducationLanding() {
                 for the full course
               </p>
               <p className="text-sm font-semibold mt-1" style={{ color: theme.colors.text.primary }}>
-                Full refund after lesson 1
+                Full refund available after lesson 1
               </p>
             </div>
 
@@ -476,7 +476,7 @@ export function AIEducationLanding() {
             color: theme.colors.text.primary,
           }}>
             <ShieldCheck size={22} className="flex-shrink-0" style={{ color: theme.colors.accent.cyan }} />
-            <p className="font-semibold">Full refund after lesson 1. If it&apos;s not for your child, just let us know.</p>
+            <p className="font-semibold">Full refund available after lesson 1. If it&apos;s not for your child, just let us know.</p>
           </div>
 
           <div className="p-8 rounded-lg border" style={{
