@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Award, ArrowRight, ArrowDown, Target, ShieldCheck, Lock, MessageCircle, Mail, Instagram, Linkedin, Video, Monitor, RotateCcw } from 'lucide-react';
+import { Award, ArrowRight, ArrowDown, Target, ShieldCheck, Lock, MessageCircle, Mail, Instagram, Linkedin, Video, Monitor, Quote, RotateCcw, UserCheck } from 'lucide-react';
 import { eduTheme as theme, behavior } from '../styles/theme';
 import { EduHeader } from '../components/layout/EduHeader';
-import founderPhoto from '../assets/shawaiz-teacher.jpg';
+import teacherPhoto from '../assets/shawaiz-teacher.jpg';
 import { certificates } from '../data/certificates';
 import { COURSE_PRICE } from '../config/course';
 import { StripeBuyButton } from '../components/features/StripeBuyButton';
@@ -95,7 +95,14 @@ export function AIEducationLanding() {
     },
   ];
 
+  const testimonials = [
+    { name: 'Zain', quote: 'Very helpful, friendly, social. Great at explaining.' },
+    { name: 'Rosa', quote: 'Helpful, good resources and time management (also got 9s).' },
+    { name: 'Christian', quote: 'Helpful, patient, friendly and kind. Gets the job done, has a unique way of teaching.' },
+  ];
+
   const reassurances = [
+    { icon: UserCheck, title: 'Taught by Shawaiz', text: 'Every lesson is taught live by the founder of Energise AI. No outsourced tutors.' },
     { icon: Video, title: 'Live online lessons', text: 'Interactive lessons your child joins from home. Lessons can be recorded so nothing is missed.' },
     { icon: Monitor, title: 'Energise AI learning platform', text: 'Your child also gets access to our platform with video lessons, notes, quizzes and progress tracking.' },
     { icon: RotateCcw, title: 'Full refund available after lesson 1', text: "If it's not for your child after the first lesson, you get a full refund." },
@@ -124,7 +131,7 @@ export function AIEducationLanding() {
       <EduHeader links={[
         { href: '#outcomes', label: 'What They Get' },
         { href: '#curriculum', label: 'Curriculum' },
-        { href: '#founder', label: 'Founder' },
+        { href: '#teacher', label: 'Tutor' },
         { href: '#parents', label: 'Parents' },
       ]} applyTo="#book" />
 
@@ -157,11 +164,11 @@ export function AIEducationLanding() {
               Apply Now <ArrowRight size={18} />
             </a>
             <a
-              href="#founder"
+              href="#teacher"
               className="inline-flex items-center justify-center px-7 py-3.5 rounded-lg font-semibold border bg-white transition-all hover:shadow-md"
               style={{ borderColor: theme.colors.border.subtle, color: theme.colors.text.primary }}
             >
-              Meet the Founder
+              Meet the Tutor
             </a>
           </div>
           <p className="mt-5 inline-flex items-center gap-2 text-sm sm:text-base font-semibold" style={{ color: theme.colors.text.primary }}>
@@ -183,7 +190,7 @@ export function AIEducationLanding() {
             ))}
           </dl>
           <p className="mt-6 pt-6 border-t border-white/15 text-sm sm:text-base text-white/80 text-center sm:text-left">
-            Starts Monday 18 January · Online · No prior experience needed · Full refund available after lesson 1
+            Starts Monday 18 January · Online · No prior experience needed · Taught live by Shawaiz Naeem · Full refund available after lesson 1
           </p>
         </div>
       </section>
@@ -385,15 +392,15 @@ export function AIEducationLanding() {
         </div>
       </section>
 
-      {/* Founder Section */}
-      <section id="founder" className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white">
+      {/* Teacher Section */}
+      <section id="teacher" className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-3xl sm:text-4xl font-bold mb-8 text-center" style={{ color: theme.colors.text.primary }}>
-            Meet the Founder
+            Meet the Tutor
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-5 gap-8 items-center p-6 sm:p-8 rounded-lg border bg-white" style={{ borderColor: theme.colors.border.subtle }}>
             <img
-              src={founderPhoto}
+              src={teacherPhoto}
               alt="Shawaiz Naeem, founder of Energise AI"
               className="md:col-span-2 w-full max-w-xs mx-auto rounded-lg object-cover aspect-[3/4]"
               loading="lazy"
@@ -404,7 +411,10 @@ export function AIEducationLanding() {
                 Founder, Energise AI
               </p>
               <p className="leading-relaxed mb-4" style={{ color: theme.colors.text.secondary }}>
-                I started Energise AI because AI, used the right way, makes things easier, saves time and expands what you&apos;re capable of. Used wrong, it delivers none of that.
+                I teach every lesson myself, live. I started Energise AI because AI, used the right way, makes things easier, saves time and expands what you&apos;re capable of. Used wrong, it delivers none of that.
+              </p>
+              <p className="leading-relaxed" style={{ color: theme.colors.text.secondary }}>
+                I&apos;ve also tutored GCSE students. This course brings the same patient, step-by-step approach to teaching young people how to use AI well.
               </p>
               <p className="leading-relaxed mt-4 font-medium" style={{ color: theme.colors.text.primary }}>
                 I hold {certificates.length} Codecademy certificates in AI, machine learning and programming, including the Machine Learning/AI Engineer Career Path.
@@ -438,13 +448,38 @@ export function AIEducationLanding() {
         </div>
       </section>
 
+      {/* Testimonials Section */}
+      <section id="testimonials" className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8" style={{ backgroundColor: theme.colors.background.subtle }}>
+        <div className="max-w-4xl mx-auto">
+          <h2 className="text-3xl sm:text-4xl font-bold mb-2 text-center" style={{ color: theme.colors.text.primary }}>
+            What Students Say
+          </h2>
+          <p className="text-sm text-center mb-8" style={{ color: theme.colors.text.secondary }}>
+            From Year 11 students I tutored for their GCSEs
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {testimonials.map((t) => (
+              <figure key={t.name} className="p-6 rounded-lg border bg-white flex flex-col" style={{ borderColor: theme.colors.border.subtle }}>
+                <Quote size={24} className="mb-3" style={{ color: theme.colors.accent.cyan }} />
+                <blockquote className="flex-1 leading-relaxed" style={{ color: theme.colors.text.primary }}>
+                  &ldquo;{t.quote}&rdquo;
+                </blockquote>
+                <figcaption className="mt-4 text-sm font-semibold" style={{ color: theme.colors.text.secondary }}>
+                  {t.name} · Year 11 student
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Parent Reassurance Section */}
-      <section id="parents" className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8" style={{ backgroundColor: theme.colors.background.subtle }}>
+      <section id="parents" className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-3xl sm:text-4xl font-bold mb-8 text-center" style={{ color: theme.colors.text.primary }}>
             For Parents
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
             {reassurances.map((r) => {
               const Icon = r.icon;
               return (
@@ -477,7 +512,7 @@ export function AIEducationLanding() {
       </section>
 
       {/* CTA Section */}
-      <section id="book" className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white">
+      <section id="book" className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8" style={{ backgroundColor: theme.colors.background.subtle }}>
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-3xl sm:text-4xl font-bold mb-8" style={{ color: theme.colors.text.primary }}>
             Ready to Start Your AI Journey?
@@ -550,7 +585,7 @@ export function AIEducationLanding() {
       </section>
 
       {/* Contact Section */}
-      <section id="contact" className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8" style={{ backgroundColor: theme.colors.background.subtle }}>
+      <section id="contact" className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-3xl sm:text-4xl font-bold mb-3" style={{ color: theme.colors.text.primary }}>
             Questions Before You Book?
