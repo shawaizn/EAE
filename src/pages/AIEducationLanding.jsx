@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Award, ArrowRight, ArrowDown, Target, ShieldCheck, Lock, MessageCircle, Mail, Instagram, Linkedin, Video, Monitor, Quote, RotateCcw, UserCheck } from 'lucide-react';
+import { Award, ArrowRight, ArrowDown, Target, ShieldCheck, Lock, MessageCircle, Mail, Linkedin, Video, Monitor, Quote, RotateCcw, UserCheck } from 'lucide-react';
 import { eduTheme as theme, behavior } from '../styles/theme';
 import { EduHeader } from '../components/layout/EduHeader';
 import teacherPhoto from '../assets/shawaiz-teacher.jpg';
@@ -122,7 +122,6 @@ export function AIEducationLanding() {
   const contacts = [
     { icon: MessageCircle, label: 'WhatsApp', value: '+44 7368 979016', href: 'https://wa.me/447368979016' },
     { icon: Mail, label: 'Email', value: 'shawaiznaeem.104@gmail.com', href: 'mailto:shawaiznaeem.104@gmail.com' },
-    { icon: Instagram, label: 'Instagram', value: '@shawaiz_naeem1', href: 'https://www.instagram.com/shawaiz_naeem1/' },
     { icon: Linkedin, label: 'LinkedIn', value: 'Shawaiz Naeem', href: 'https://www.linkedin.com/in/shawaiz-naeem-1a871b3b1/' },
   ];
 
@@ -588,14 +587,14 @@ export function AIEducationLanding() {
 
       {/* Contact Section */}
       <section id="contact" className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white">
-        <div className="max-w-4xl mx-auto text-center">
+        <div className="max-w-5xl mx-auto text-center">
           <h2 className="text-3xl sm:text-4xl font-bold mb-3" style={{ color: theme.colors.text.primary }}>
             Questions Before You Book?
           </h2>
           <p className="mb-8" style={{ color: theme.colors.text.secondary }}>
             Message Shawaiz directly. Happy to chat with you or your child before you decide.
           </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 text-left max-w-md lg:max-w-none mx-auto">
             {contacts.map((c) => {
               const Icon = c.icon;
               const external = c.href.startsWith('http');
@@ -604,13 +603,13 @@ export function AIEducationLanding() {
                   key={c.label}
                   href={c.href}
                   {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                  className="flex items-center gap-4 p-5 rounded-lg border bg-white hover:shadow-md transition-all"
+                  className="flex items-center gap-3 px-4 py-5 rounded-lg border bg-white hover:shadow-md transition-all"
                   style={{ borderColor: theme.colors.border.subtle }}
                 >
                   <Icon size={22} className="flex-shrink-0" style={{ color: theme.colors.accent.cyan }} />
                   <span className="min-w-0">
                     <span className="block text-xs font-semibold uppercase tracking-wide" style={{ color: theme.colors.text.muted }}>{c.label}</span>
-                    <span className="block font-medium break-words" style={{ color: theme.colors.text.primary }}>{c.value}</span>
+                    <span className="block text-[15px] font-medium break-words" style={{ color: theme.colors.text.primary }}>{c.value}</span>
                   </span>
                 </a>
               );
