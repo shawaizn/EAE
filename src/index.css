@@ -5,6 +5,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem; /* keep #section jumps clear of the sticky header */
   }
 
   body {
