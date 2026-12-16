@@ -30,9 +30,9 @@ function ApplyButton({ to, className = '', onClick }) {
     : <Link to={to} className={cls} style={style} onClick={onClick}>Apply Now</Link>;
 }
 
-// Header for the Energise AI Education pages.
-// Desktop (lg+): logo, section links, Business | Education switch, Apply Now, Student login.
-// Phones and tablets: ☰ menu on the left, logo, Apply Now on the right; everything else is in the menu.
+// Header for the Energise AI Education pages, the same on every screen size:
+// ☰ menu on the left, logo, Apply Now on the right. Section links, the
+// Business | Education switch and Student login are in the menu.
 // applyTo: '#book' on the course page, or a route such as '/ai-education-landing#book'.
 export function EduHeader({ links = [], applyTo }) {
   const c = theme.colors;
@@ -42,10 +42,8 @@ export function EduHeader({ links = [], applyTo }) {
   useEffect(() => {
     if (!open) return undefined;
     const onKey = (e) => { if (e.key === 'Escape') setOpen(false); };
-    const onResize = () => { if (window.innerWidth >= 1024) setOpen(false); };
     window.addEventListener('keydown', onKey);
-    window.addEventListener('resize', onResize);
-    return () => { window.removeEventListener('keydown', onKey); window.removeEventListener('resize', onResize); };
+    return () => window.removeEventListener('keydown', onKey);
   }, [open]);
 
   const loginLink = (cls) => (
@@ -58,10 +56,10 @@ export function EduHeader({ links = [], applyTo }) {
     <header className="sticky top-0 z-40 bg-white border-b" style={{ borderColor: c.border.subtle }}>
       <div className="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8">
         <div className="flex items-center h-16 gap-2 sm:gap-3">
-          {/* Hamburger (phones and tablets) */}
+          {/* Hamburger */}
           <button
             type="button"
-            className="lg:hidden -ml-1 p-2 rounded-lg transition-colors hover:bg-black/5"
+            className="-ml-1 p-2 rounded-lg transition-colors hover:bg-black/5"
             onClick={() => setOpen((o) => !o)}
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
@@ -75,34 +73,23 @@ export function EduHeader({ links = [], applyTo }) {
             <LogoHorizontal size="sm" accent={c.brand.fill} accentText={c.accent.cyan} />
           </Link>
 
-          {/* Desktop navigation */}
-          <nav className="hidden lg:flex items-center gap-6">
-            {links.map((l) => (
-              <a key={l.href} href={l.href} className="text-sm font-medium transition-colors hover:opacity-70" style={{ color: c.text.primary }}>
-                {l.label}
-              </a>
-            ))}
-            <SiteSwitch className="inline-flex" />
-            {applyTo && <ApplyButton to={applyTo} className="px-3.5 py-2 text-sm" />}
-            {loginLink('px-3.5 py-2 rounded-lg text-sm font-semibold whitespace-nowrap transition-colors')}
-          </nav>
-
-          {/* Phones and tablets: Apply Now top right (or Student login if the page has no Apply) */}
-          <div className="lg:hidden">
+          {/* Apply Now top right (or Student login if the page has no Apply) */}
+          <div>
             {applyTo
-              ? <ApplyButton to={applyTo} className="px-4 py-2.5 text-sm" onClick={close} />
+              ? <ApplyButton to={applyTo} className="px-4 py-2.5 text-sm sm:px-5 sm:text-base" onClick={close} />
               : loginLink('px-3.5 py-2 rounded-lg text-sm font-semibold whitespace-nowrap')}
           </div>
         </div>
       </div>
 
-      {/* Mobile menu panel */}
+      {/* Menu panel: full width on phones, a dropdown under the ☰ on bigger screens */}
       {open && (
         <>
-          <div className="lg:hidden fixed inset-0 top-16 bg-black/30" onClick={close} aria-hidden="true" />
+          <div className="fixed inset-0 top-16 bg-black/30" onClick={close} aria-hidden="true" />
+          <div className="absolute left-0 right-0 top-full sm:max-w-6xl sm:mx-auto sm:px-6 lg:px-8 pointer-events-none">
           <nav
             id="edu-mobile-menu"
-            className="lg:hidden absolute left-0 right-0 top-full bg-white border-b shadow-lg max-h-[calc(100svh-4rem)] overflow-y-auto"
+            className="pointer-events-auto bg-white border-b sm:border sm:rounded-b-xl sm:w-80 shadow-lg max-h-[calc(100svh-4rem)] overflow-y-auto"
             style={{ borderColor: c.border.subtle }}
             aria-label="Menu"
           >
@@ -127,6 +114,7 @@ export function EduHeader({ links = [], applyTo }) {
               </div>
             </div>
           </nav>
+          </div>
         </>
       )}
     </header>
