@@ -139,7 +139,9 @@ export function AIEducationLanding() {
       <section className="min-h-[calc(100svh-4rem)] flex items-center justify-center py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
         <div className="w-full max-w-6xl mx-auto text-center">
           <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] mb-3" style={{ color: theme.colors.accent.cyan }}>
-            Energise AI School · Live online course · Ages 14 to 16
+            <span className="inline-block">Energise AI School</span>
+            <span className="hidden sm:inline"> · </span>
+            <span className="block sm:inline">Live online course · Ages 14 to 16</span>
           </p>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-3" style={{ color: theme.colors.text.primary }}>
             The Complete AI Course
