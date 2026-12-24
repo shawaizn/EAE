@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Award, ArrowRight, ArrowDown, Target, ShieldCheck, Lock, MessageCircle, Mail, Linkedin, Video, Monitor, Quote, RotateCcw, UserCheck } from 'lucide-react';
+import { Award, ArrowRight, ArrowDown, Target, ShieldCheck, MessageCircle, Mail, Linkedin, Video, Monitor, Quote, UserCheck } from 'lucide-react';
 import { eduTheme as theme, behavior } from '../styles/theme';
 import { EduHeader } from '../components/layout/EduHeader';
 import teacherPhoto from '../assets/shawaiz-teacher.jpg';
 import { certificates } from '../data/certificates';
 import { COURSE_PRICE } from '../config/course';
-import { StripeBuyButton } from '../components/features/StripeBuyButton';
+import { ApplicationForm } from '../components/features/ApplicationForm';
 import { CertificateDialog, CertificateThumb } from '../components/features/CertificateDialog';
 import { HeroVideo } from '../components/features/HeroVideo';
 import adVideo from '../assets/ai-advantage-academy-ad.mp4';
@@ -105,7 +105,7 @@ export function AIEducationLanding() {
     { icon: UserCheck, title: 'Taught by Shawaiz', text: 'Every lesson is taught live by the founder of Energise AI. No outsourced tutors.' },
     { icon: Video, title: 'Live online lessons', text: 'Interactive lessons your child joins from home. Lessons can be recorded so nothing is missed.' },
     { icon: Monitor, title: 'Energise AI learning platform', text: 'Your child also gets access to our platform with video lessons, notes, quizzes and progress tracking.' },
-    { icon: RotateCcw, title: 'Full refund available after lesson 1', text: "If it's not for your child after the first lesson, you get a full refund." },
+    { icon: Award, title: 'Completely free', text: 'There is nothing to pay. Places are limited to 15, so apply early.' },
   ];
 
   const faqs = [
@@ -114,9 +114,8 @@ export function AIEducationLanding() {
     { q: 'When does it start?', a: 'Monday 18 January. Applications are open until the start date.' },
     { q: 'How long is the course?', a: 'Eight live online lessons over one month: two one-hour sessions a week.' },
     { q: 'Do they get a certificate?', a: 'Yes. Students receive a certificate when they complete the course.' },
-    { q: 'Can I get a refund?', a: "Yes. After the first lesson, if it's not for your child, just let us know and you'll get a full refund." },
+    { q: 'Does it cost anything?', a: 'No. The course is completely free. There is nothing to pay at any point.' },
     { q: 'What if they miss a lesson?', a: 'Lessons are recorded and shared privately with students on the course, so they can catch up. All the course material is also on the Energise AI learning platform.' },
-    { q: 'Is the payment secure?', a: 'Yes. Payments are handled by Stripe, one of the world’s largest payment providers. We never see or store your card details.' },
   ];
 
   const contacts = [
@@ -174,7 +173,7 @@ export function AIEducationLanding() {
           </div>
           <p className="mt-5 inline-flex items-center gap-2 text-sm sm:text-base font-semibold" style={{ color: theme.colors.text.primary }}>
             <ShieldCheck size={20} className="flex-shrink-0" style={{ color: theme.colors.accent.cyan }} />
-            Full refund available after lesson 1 if it&apos;s not for your child
+            Completely free · Only 15 places
           </p>
         </div>
       </section>
@@ -191,7 +190,7 @@ export function AIEducationLanding() {
             ))}
           </dl>
           <p className="mt-6 pt-6 border-t border-white/15 text-sm sm:text-base text-white/80 text-center sm:text-left">
-            Starts Monday 18 January · Online · No prior experience needed · Taught live by Shawaiz Naeem · Full refund available after lesson 1
+            Starts Monday 18 January · Online · No prior experience needed · Taught live by Shawaiz Naeem · Free
           </p>
         </div>
       </section>
@@ -356,10 +355,7 @@ export function AIEducationLanding() {
                 {COURSE_PRICE}
               </p>
               <p className="text-sm" style={{ color: theme.colors.text.secondary }}>
-                for the full course
-              </p>
-              <p className="text-sm font-semibold mt-1" style={{ color: theme.colors.text.primary }}>
-                Full refund available after lesson 1
+                no payment needed
               </p>
             </div>
 
@@ -532,7 +528,7 @@ export function AIEducationLanding() {
             color: theme.colors.text.primary,
           }}>
             <ShieldCheck size={22} className="flex-shrink-0" style={{ color: theme.colors.accent.cyan }} />
-            <p className="font-semibold">Full refund available after lesson 1. If it&apos;s not for your child, just let us know.</p>
+            <p className="font-semibold">The course is completely free. There&apos;s nothing to pay.</p>
           </div>
 
           <div className="p-6 sm:p-8 rounded-xl border-[3px] shadow-lg" style={{
@@ -543,35 +539,21 @@ export function AIEducationLanding() {
               Apply Now
             </h3>
             <p className="mt-2 text-lg sm:text-xl font-semibold" style={{ color: theme.colors.text.secondary }}>
-              <span className="text-2xl sm:text-3xl font-bold" style={{ color: theme.colors.accent.cyan }}>{COURSE_PRICE}</span> for the full course
+              It&apos;s <span className="text-2xl sm:text-3xl font-bold" style={{ color: theme.colors.accent.cyan }}>free</span>. Takes about a minute.
             </p>
             <p className="mt-3 mb-5 flex items-center justify-center gap-1.5 text-sm font-semibold" style={{ color: theme.colors.text.primary }}>
-              Pay securely below <ArrowDown size={16} style={{ color: theme.colors.accent.cyan }} />
+              Fill in the form below <ArrowDown size={16} style={{ color: theme.colors.accent.cyan }} />
             </p>
-            <div className="flex justify-center min-h-[64px]">
-              <StripeBuyButton
-                fallback={(
-                  <p className="text-sm" style={{ color: theme.colors.text.secondary }}>
-                    The payment button didn&apos;t load. Please refresh the page, or{' '}
-                    <a href="https://wa.me/447368979016" className="underline font-semibold" style={{ color: theme.colors.accent.cyan }}>message us on WhatsApp</a>{' '}
-                    and we&apos;ll send you a payment link.
-                  </p>
-                )}
-              />
-            </div>
-            <p className="mt-4 flex items-center justify-center gap-2 text-sm" style={{ color: theme.colors.text.secondary }}>
-              <Lock size={14} />
-              Secure payment by Stripe. We never see your card details.
-            </p>
+            <ApplicationForm linkColor={theme.colors.accent.cyan} />
           </div>
 
           <div className="mt-10 text-left">
-            <h3 className="text-xl font-bold mb-4 text-center" style={{ color: theme.colors.text.primary }}>What happens after you book</h3>
+            <h3 className="text-xl font-bold mb-4 text-center" style={{ color: theme.colors.text.primary }}>What happens after you apply</h3>
             <ol className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {[
-                'Book securely through Stripe, adding your phone number at checkout.',
+                'Fill in the short application form above.',
                 'Shawaiz texts you personally before the course starts on Monday 18 January, with joining details and your platform login.',
-                "Your child joins the first lesson. If it's not for them, you get a full refund.",
+                'Your child joins the first live lesson on Monday 18 January.',
               ].map((step, i) => (
                 <li key={i} className="flex gap-3 p-5 rounded-lg border bg-white" style={{ borderColor: theme.colors.border.subtle }}>
                   <span className="flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-sm font-bold" style={{ backgroundColor: theme.colors.brand.fill, color: theme.colors.brand.onFill }}>
