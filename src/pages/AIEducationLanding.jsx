@@ -63,7 +63,7 @@ export function AIEducationLanding() {
     { value: '8', label: 'live lessons over 1 month' },
     { value: '2', label: 'one-hour sessions a week' },
     { value: '15', label: 'places only' },
-    { value: '14–16', label: 'year olds' },
+    { value: '14+', label: 'year olds' },
   ];
 
   // The four angles, word for word from the course poster
@@ -109,7 +109,7 @@ export function AIEducationLanding() {
   ];
 
   const faqs = [
-    { q: 'Who is this for?', a: "Young people aged 14 to 16. You know your child best, so it's up to you to decide if it's the right fit. If you're unsure, message us and we'll talk it through." },
+    { q: 'Who is this for?', a: "Young people aged 14 and over. You know your child best, so it's up to you to decide if it's the right fit. If you're unsure, message us and we'll talk it through." },
     { q: 'Does my child need any experience with AI?', a: 'No. We start from the basics of what AI is and build up step by step.' },
     { q: 'When does it start?', a: 'Monday 18 January. Applications are open until the start date.' },
     { q: 'How long is the course?', a: 'Eight live online lessons over one month: two one-hour sessions a week.' },
@@ -139,7 +139,7 @@ export function AIEducationLanding() {
           <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] mb-3" style={{ color: theme.colors.accent.cyan }}>
             <span className="inline-block">Energise AI School</span>
             <span className="hidden sm:inline"> · </span>
-            <span className="block sm:inline">Live online course · Ages 14 to 16</span>
+            <span className="block sm:inline">Live online course · Ages 14+</span>
           </p>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-3" style={{ color: theme.colors.text.primary }}>
             The Complete AI Course
@@ -368,7 +368,7 @@ export function AIEducationLanding() {
                 Awarded on completion
               </p>
               <p className="text-sm" style={{ color: theme.colors.text.secondary }}>
-                Ages 14 to 16
+                Ages 14+
               </p>
             </div>
           </div>
