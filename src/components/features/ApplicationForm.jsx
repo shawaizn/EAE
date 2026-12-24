@@ -27,7 +27,7 @@ export function ApplicationForm({ linkColor }) {
         src={`https://tally.so/embed/${APPLICATION_FORM_ID}?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1`}
         loading="lazy"
         width="100%"
-        height="720"
+        height="1000"
         frameBorder="0"
         title="Apply for a free place: The Complete AI Course"
         className="w-full"
